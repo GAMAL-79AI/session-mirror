@@ -2,6 +2,10 @@
 
 **See your session the way your client heard it.**
 
+![Session Mirror: drop in a coaching session, see the shape of it, privately](docs/demo.gif)
+
+<sub>30-second demo · [watch the full-quality video](docs/demo.mp4)</sub>
+
 Drop in a recording of a coaching session. Session Mirror shows you:
 
 - **Talk balance:** how much you talked and how much your client did
@@ -13,6 +17,8 @@ Drop in a recording of a coaching session. Session Mirror shows you:
 - **Session notes,** written by an AI model that runs on your device
 
 Every number links to the moment in the recording, so you can listen and check it.
+
+![The mirror after a sample session: timeline, talk balance, questions, silence and advice](docs/results.png)
 
 **[Try it →](https://gamal-79ai.github.io/session-mirror/)** There's a sample session, so you can see it without a recording of your own.
 
