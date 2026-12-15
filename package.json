@@ -1,0 +1,9 @@
+{
+  "name": "session-mirror",
+  "version": "0.1.0",
+  "description": "A private AI mirror for coaches: transcript, talk balance, questions, silence and commitments, all on your device.",
+  "type": "module",
+  "license": "MIT",
+  "author": "79 Elements (https://79elements.com)",
+  "scripts": { "test": "node tests/analyze.test.mjs" }
+}

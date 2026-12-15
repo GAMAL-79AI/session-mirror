@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session Mirror · a private AI mirror for coaches</title>
+<meta name="description" content="Drop in a coaching session. See how much you talked, how you asked, how long you let silence breathe, and what your client said they will do. Free, open source, and it runs entirely on your device.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%2314171c'/%3E%3Crect x='22' y='30' width='10' height='40' rx='5' fill='%23C9973A'/%3E%3Crect x='40' y='20' width='10' height='60' rx='5' fill='%23F3EEE4'/%3E%3Crect x='58' y='34' width='10' height='32' rx='5' fill='%23C9973A'/%3E%3Crect x='76' y='42' width='6' height='16' rx='3' fill='%23F3EEE4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./src/style.css">
+<script type="module" src="./src/app.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Session Mirror</a>
+    <span class="private" title="Speech, voices and notes are all processed inside this browser tab.">● Private: nothing leaves this device</span>
+    <a class="gh" href="https://github.com/GAMAL-79AI/session-mirror" rel="noopener">GitHub</a>
+  </header>
+
+  <!-- 1. Start -->
+  <section id="start" class="hero">
+    <div>
+      <h1>See your session the way your <em>client</em> heard it.</h1>
+      <p class="lede">Drop in a recording of a coaching session. Session Mirror shows how much you talked, how you asked, how long you let silence breathe, and what your client said they will do. It runs entirely in your browser: no account, no upload, no cost.</p>
+      <ul class="why">
+        <li><b>Private by design.</b> The speech model, the voice model and the AI notes all run on your device. Your client's words never touch a server.</li>
+        <li><b>Honest numbers.</b> Every count links to the exact moment in the transcript, so you can check it.</li>
+        <li><b>Free and open source.</b> Read every line of the code.</li>
+      </ul>
+    </div>
+    <div class="card drop" id="drop">
+      <input type="file" id="file" accept="audio/*,video/*,.m4a,.mp3,.wav,.webm,.ogg,.mp4" hidden>
+      <div class="drop-in">
+        <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="big">Drop a session recording here</p>
+        <p class="small">MP3, M4A, WAV, WebM or a video file · up to about 90 minutes · English</p>
+        <label class="consent"><input type="checkbox" id="consent"> My client agreed to this session being recorded and reviewed.</label>
+        <div class="row center">
+          <button class="btn gold" id="choose" disabled>Choose a recording</button>
+          <button class="btn ghost" id="sample">Try a sample session</button>
+        </div>
+        <label class="quality"><input type="checkbox" id="accurate"> More accurate transcript (slower, larger download)</label>
+        <p class="device" id="device"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Working -->
+  <section id="work" class="card work" hidden>
+    <div class="steps" id="steps">
+      <div data-s="speech"><b>1</b> Getting the speech model ready</div>
+      <div data-s="listen"><b>2</b> Listening</div>
+      <div data-s="voices"><b>3</b> Telling the two voices apart</div>
+      <div data-s="mirror"><b>4</b> Holding up the mirror</div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <p class="status" id="status">Starting…</p>
+    <p class="ticker" id="ticker" aria-live="polite"></p>
+    <p class="small">The first time, the models download once (about 300 MB) and are kept by your browser for next time. Keep this tab open.</p>
+    <button class="btn ghost" id="cancel">Stop</button>
+  </section>
+
+  <!-- 3. The mirror -->
+  <section id="result" hidden>
+    <div class="who card">
+      <div class="names">
+        <label><span class="dot coach"></span><input id="coachName" value="Coach" aria-label="Coach's name"></label>
+        <button class="btn ghost small" id="swap" title="Swap who is the coach and who is the client">Swap</button>
+        <label><span class="dot client"></span><input id="clientName" value="Client" aria-label="Client's name"></label>
+      </div>
+      <audio id="player" controls preload="metadata"></audio>
+    </div>
+
+    <div class="timeline card">
+      <div class="tl-head"><h2>The shape of the session</h2><div class="legend"><span><i class="lg coach"></i>Coach speaking</span><span><i class="lg client"></i>Client speaking</span><span><i class="mk open"></i>Open question</span><span><i class="mk closed"></i>Closed question</span><span><i class="mk advice"></i>Advice</span><span><i class="mk commit"></i>Commitment</span></div></div>
+      <svg id="tl" viewBox="0 0 1000 120" role="img" aria-label="Timeline of who spoke when"></svg>
+      <div class="tl-axis" id="axis"></div>
+    </div>
+
+    <div class="grid" id="cards"></div>
+
+    <div class="two">
+      <div class="card tip" id="tip"></div>
+      <div class="card notes">
+        <h2>Session notes</h2>
+        <p class="small" id="notesWhy">Written by an AI model that runs on this device. The first time it downloads about 1.3 GB, once.</p>
+        <div id="notesOut" class="notes-out"></div>
+        <div class="row">
+          <button class="btn gold" id="writeNotes">Write my session notes</button>
+          <button class="btn ghost" id="download">Download notes</button>
+          <button class="btn ghost" id="copy">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="card client-side" id="clientSide"></div>
+      <div class="card transcript">
+        <h2>Transcript</h2>
+        <div id="transcript"></div>
+      </div>
+    </div>
+
+    <p class="center"><button class="btn ghost" id="again">Mirror another session</button></p>
+  </section>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Listening.</b> Whisper, an open speech model, turns the recording into words with timings, on your graphics chip where it can.</li>
+      <li><b>Two voices.</b> WavLM makes a voice fingerprint of every sentence, and the two groups of fingerprints become coach and client. The one who asks more questions is marked as the coach; one tap swaps them.</li>
+      <li><b>The mirror.</b> Plain rules count talk time, open and closed questions, advice, pauses and commitments. No AI guesses here, so every number points to a moment you can check.</li>
+      <li><b>Notes.</b> If you ask for them, a small language model (Qwen 3.5, or Chrome's own built-in AI where it is ready) writes session notes on your device.</li>
+    </ol>
+    <p class="small">It is a mirror, not a judge. Good coaching is more than numbers, and every coaching school has its own view. Use what helps.</p>
+  </section>
+
+  <footer>
+    <span>Session Mirror is free and open source (MIT). Made by <a href="https://79elements.com" rel="noopener">79 Elements</a>, the studio that turns your expertise into a complete, tested app.</span>
+  </footer>
+</div>
+</body>
+</html>
