@@ -8,7 +8,7 @@ Drop in a recording of a coaching session. Session Mirror shows you:
 - **Your questions:** open and closed, how many per ten minutes, and when you asked several at once
 - **Space:** how long you let silence breathe after your client spoke, and the moments you may have come in too soon
 - **Advice:** every time you told instead of asked
-- **Your client, in their own words:** what they said they will do, the feelings they named, how they spoke about themselves, and where they opened up most
+- **Your client, in their own words:** what they said they will do, the feeling words they used, how they spoke about themselves, and where they opened up most
 - **One thing to try next time,** tied to the exact moment
 - **Session notes,** written by an AI model that runs on your device
 
@@ -23,7 +23,7 @@ Coaching sessions are private, and many coaches can't upload a client's words to
 | Step | Model | Where it runs |
 |---|---|---|
 | Listening | Whisper (base, or small for more accuracy) via [Transformers.js](https://github.com/huggingface/transformers.js) | In your browser, on your graphics chip (WebGPU) where it can |
-| Telling voices apart | WavLM speaker fingerprints, grouped into two voices | In your browser |
+| Telling voices apart | WeSpeaker voice fingerprints (the voice model inside pyannote), grouped into two voices | In your browser |
 | The mirror | Plain, readable rules in [`src/analyze.js`](src/analyze.js) | In your browser |
 | Session notes | Chrome's built-in AI where it is ready, otherwise Qwen 3.5 (2B) via [WebLLM](https://github.com/mlc-ai/web-llm) | In your browser |
 
